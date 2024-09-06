@@ -1,3 +1,4 @@
+import 'package:booklyapp/Features/Splash/presentaion/widgets/CustomSlidigingAnimation..dart';
 import 'package:flutter/material.dart';
 import '../../../../core/Assets.dart';
 
@@ -27,9 +28,6 @@ class _SplashviewbodyState extends State<Splashviewbody>
     slidingAnimtaion =
         Tween<double>(begin: 0, end: 2).animate(animationController);
     animationController.forward();
-    animationController.addListener(() {
-      setState(() {});
-    });
   }
 
   @override
@@ -39,18 +37,13 @@ class _SplashviewbodyState extends State<Splashviewbody>
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FadeTransition(
-            opacity: slidingAnimtaionLogo, child: Image.asset(Assets.logo)),
+        CustomSlidingAnimation(
+            isImage: true, slidingAnimtaion: slidingAnimtaionLogo),
         const SizedBox(
           height: 4,
         ),
-        FadeTransition(
-          opacity: slidingAnimtaion,
-          child: const Text(
-            'Read Free Books',
-            textAlign: TextAlign.center,
-          ),
-        ),
+        CustomSlidingAnimation(
+            isImage: false, slidingAnimtaion: slidingAnimtaion),
       ],
     );
   }
