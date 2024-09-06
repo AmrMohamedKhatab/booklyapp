@@ -31,6 +31,12 @@ class _SplashviewbodyState extends State<Splashviewbody>
   }
 
   @override
+  void dispose() {
+    animationController.dispose();
+    super.dispose();
+  }
+
+  @override
   @override
   Widget build(BuildContext context) {
     return Column(
