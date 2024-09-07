@@ -1,6 +1,10 @@
 import 'package:booklyapp/Features/Splash/presentaion/widgets/CustomSlidigingAnimation..dart';
+import 'package:booklyapp/Features/home/presenation/HomePage.dart';
 import 'package:flutter/material.dart';
-import '../../../../core/Assets.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+
+import '../../../../core/Constants.dart';
 
 class Splashviewbody extends StatefulWidget {
   const Splashviewbody({super.key});
@@ -19,15 +23,8 @@ class _SplashviewbodyState extends State<Splashviewbody>
   @override
   void initState() {
     super.initState();
-    animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 5),
-    );
-    slidingAnimtaionLogo =
-        Tween<double>(begin: 0, end: 5).animate(animationController);
-    slidingAnimtaion =
-        Tween<double>(begin: 0, end: 2).animate(animationController);
-    animationController.forward();
+    InitSlidingAnimation();
+    NavigateToHome();
   }
 
   @override
@@ -52,5 +49,27 @@ class _SplashviewbodyState extends State<Splashviewbody>
             isImage: false, slidingAnimtaion: slidingAnimtaion),
       ],
     );
+  }
+
+  void NavigateToHome() {
+    Future.delayed(const Duration(seconds: 3), () {
+      Get.to(() {
+        return const Homeview();
+      },
+          transition: Transition.rightToLeft,
+          duration: Constants.KTransitionDuration);
+    });
+  }
+
+  void InitSlidingAnimation() {
+    animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 5),
+    );
+    slidingAnimtaionLogo =
+        Tween<double>(begin: 0, end: 5).animate(animationController);
+    slidingAnimtaion =
+        Tween<double>(begin: 0, end: 2).animate(animationController);
+    animationController.forward();
   }
 }

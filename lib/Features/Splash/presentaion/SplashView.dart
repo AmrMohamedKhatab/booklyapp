@@ -2,6 +2,7 @@ import 'package:booklyapp/Features/Splash/presentaion/widgets/SplashViewBody.dar
 import 'package:flutter/material.dart';
 
 class Splashview extends StatelessWidget {
+  static String id = 'SplashView';
   const Splashview({super.key});
 
   @override
