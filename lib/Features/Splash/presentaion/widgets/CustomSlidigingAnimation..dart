@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/Assets.dart';
+import '../../../../core/utils/Assets.dart';
 
 class CustomSlidingAnimation extends StatelessWidget {
   final bool isImage;

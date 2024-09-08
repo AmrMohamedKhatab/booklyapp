@@ -25,6 +25,7 @@ abstract class Styles {
   );
   static const textStyle14 = TextStyle(
     fontSize: 14,
+    color: Colors.grey,
     fontWeight: FontWeight.normal,
   );
 
