@@ -60,7 +60,7 @@ class BestSellerListViewItem extends StatelessWidget {
               ),
             ],
           ),
-        ),
+        )
       ]),
     );
   }
