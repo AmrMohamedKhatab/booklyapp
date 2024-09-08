@@ -7,7 +7,7 @@ class BookViewsDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: BookDeatilsViewBody(),
+      body: SafeArea(child: BookDeatilsViewBody()),
     );
   }
 }
