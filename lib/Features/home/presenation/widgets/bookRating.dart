@@ -14,7 +14,7 @@ class BookRating extends StatelessWidget {
         const Icon(FontAwesomeIcons.solidStar,
             size: 15, color: Color(0xffFFDD4F)),
         const SizedBox(
-          width: 6.3,
+          width: 6.5,
         ),
         Text('4.8',
             style: Styles.textStyle16.copyWith(
