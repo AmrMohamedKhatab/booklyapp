@@ -1,0 +1,15 @@
+import 'package:flutter/material.dart';
+
+class CustomBookDeatailsAppBar extends StatelessWidget {
+  const CustomBookDeatailsAppBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        IconButton(onPressed: () {}, icon: const Icon(Icons.close)),
+        IconButton(onPressed: () {}, icon: const Icon(Icons.shopping_cart)),
+      ],
+    );
+  }
+}
