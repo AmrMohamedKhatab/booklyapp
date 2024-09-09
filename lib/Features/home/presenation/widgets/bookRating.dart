@@ -5,11 +5,13 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/utils/styles.dart';
 
 class BookRating extends StatelessWidget {
-  const BookRating({super.key});
-
+  const BookRating(
+      {super.key, this.mainAxisAlignment = MainAxisAlignment.start});
+  final MainAxisAlignment mainAxisAlignment;
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: mainAxisAlignment,
       children: [
         const Icon(FontAwesomeIcons.solidStar,
             size: 15, color: Color(0xffFFDD4F)),
@@ -26,7 +28,7 @@ class BookRating extends StatelessWidget {
         Text('(2390)',
             style: Styles.textStyle14.copyWith(
                 fontFamily: GoogleFonts.montserrat().fontFamily,
-                color: const Color(0xff707070),
+                color: const Color(0xffffffff).withOpacity(.50),
                 fontWeight: FontWeight.bold)),
       ],
     );
