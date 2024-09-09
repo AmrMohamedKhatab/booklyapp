@@ -1,5 +1,5 @@
 import 'package:booklyapp/Features/Splash/presentaion/widgets/CustomSlidigingAnimation..dart';
-import 'package:booklyapp/Features/home/presenation/views/HomePage.dart';
+import 'package:booklyapp/Features/home/presenation/views/BookView.dart';
 import 'package:booklyapp/core/utils/AppRoutes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
