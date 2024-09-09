@@ -15,6 +15,7 @@ class BestSellerListViewItem extends StatelessWidget {
       onTap: () {
         GoRouter.of(context).push(Approutes.kBookView);
       },
+      borderRadius: BorderRadius.circular(16),
       child: SizedBox(
         height: 200,
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
