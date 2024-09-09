@@ -6,8 +6,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/utils/styles.dart';
 
-class HomeViewBody extends StatelessWidget {
-  const HomeViewBody({super.key});
+class BookViewBody extends StatelessWidget {
+  const BookViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
