@@ -1,11 +1,14 @@
 import 'package:booklyapp/Features/home/presenation/views/BookViewDeatails.dart';
+import 'package:booklyapp/Features/search/presentation/views/search.dart';
+import 'package:booklyapp/Features/search/presentation/widgets/searchViewBody.dart';
 import 'package:go_router/go_router.dart';
 import '../../Features/Splash/presentaion/views/SplashView.dart';
-import '../../Features/home/presenation/views/BookView.dart';
+import '../../Features/home/presenation/views/HomeView.dart';
 
-abstract class Approutes {
+abstract class AppRoutes {
   static const kHomeView = '/HomeView';
   static const kBookView = '/BookView';
+  static const kSearchView = '/SearchView';
 
   static final routes = GoRouter(routes: [
     GoRoute(
@@ -19,6 +22,10 @@ abstract class Approutes {
     GoRoute(
       path: kBookView,
       builder: (context, state) => const BookViewsDetails(),
+    ),
+    GoRoute(
+      path: kSearchView,
+      builder: (context, state) => const SearchView(),
     ),
   ]);
 }
