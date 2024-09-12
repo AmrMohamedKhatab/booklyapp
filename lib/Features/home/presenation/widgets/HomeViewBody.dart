@@ -1,6 +1,6 @@
-import 'package:booklyapp/Features/home/presenation/widgets/CustomAppBar.dart';
+import 'package:booklyapp/Features/home/presenation/widgets/CutomAppBarBookView.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/FeaturedListviewBook.dart';
-import 'package:booklyapp/Features/home/presenation/widgets/ItemFeaturedBox.dart';
+import 'package:booklyapp/Features/home/presenation/widgets/BestSellerListViewItem.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -45,7 +45,7 @@ class BestSellerListView extends StatelessWidget {
     return SliverList.builder(
       itemCount: 10,
       itemBuilder: (context, index) {
-        return const BestSellerListViewItem();
+        return const BookListViewItem();
       },
     );
   }
