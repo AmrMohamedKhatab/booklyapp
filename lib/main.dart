@@ -12,7 +12,7 @@ class BlookyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-        routerConfig: Approutes.routes,
+        routerConfig: AppRoutes.routes,
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
                 brightness: Brightness.dark, fontFamily: 'GTSectraFineRegular')
