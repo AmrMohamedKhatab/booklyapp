@@ -1,4 +1,4 @@
-import 'package:booklyapp/Features/home/presenation/widgets/CustomListViewItem.dart';
+import 'package:booklyapp/Features/home/presenation/widgets/CustomBookImage.dart';
 import 'package:flutter/material.dart';
 
 class SimilarBooksListViewItem extends StatelessWidget {
@@ -14,7 +14,7 @@ class SimilarBooksListViewItem extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           itemCount: 10,
           itemBuilder: (context, index) {
-            return const FeatureItemListView();
+            return const CustomBookImage(imagePath: 'https://th.bing.com/th/id/OIP.tC5uItpH-BLvuKnHs5gC4AHaHa?w=161&h=180&c=7&r=0&o=5&dpr=1.1&pid=1.7',);
           }),
     );
   }

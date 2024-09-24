@@ -1,6 +1,6 @@
 import 'package:booklyapp/Features/home/presenation/manager/feature_book_cubit/featured_books_cubit.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/CustomErrorWidget.dart';
-import 'package:booklyapp/Features/home/presenation/widgets/CustomListViewItem.dart';
+import 'package:booklyapp/Features/home/presenation/widgets/CustomBookImage.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/circleProgressIndactor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,28 +19,21 @@ class FeaturedBooksListView extends StatelessWidget {
           child: ListView.builder(
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
-              itemCount: 5,
+              itemCount: state.books.length,
               itemBuilder: (context, index) {
-                return const FeatureItemListView();
+                return Padding(
+                  padding: const EdgeInsets.only(right: 15),
+                  child: CustomBookImage(
+                    imagePath:
+                        state.books[index].volumeInfo.imageLinks.thumbnail,
+                  ),
+                );
               }),
         );
       } else if (state is FeaturedBooksFailure) {
         return CustomErrorWidget(error_message: state.errorMessage);
       } else {
         return const CircleProgress();
-        // return SizedBox(
-        //   height: MediaQuery.of(context).size.height * 0.338,
-        //   child: ListView.builder(
-        //       physics: const BouncingScrollPhysics(),
-        //       scrollDirection: Axis.horizontal,
-        //       itemCount: 5,
-        //       itemBuilder: (context, index) {
-        //         return const FeatureItemListView().redacted(
-        //           context: context,
-        //           redact: false,
-        //         );
-        //       }),
-        // );
       }
     });
   }

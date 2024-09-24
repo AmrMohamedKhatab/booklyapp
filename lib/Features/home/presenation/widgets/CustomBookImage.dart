@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/utils/Assets.dart';
 
-class FeatureItemListView extends StatelessWidget {
-  const FeatureItemListView({super.key});
+class CustomBookImage extends StatelessWidget {
+  final String imagePath;
+  const CustomBookImage({super.key, required this.imagePath});
 
   @override
   Widget build(BuildContext context) {
@@ -12,9 +13,9 @@ class FeatureItemListView extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            image: const DecorationImage(
+            image: DecorationImage(
                 alignment: Alignment.center,
-                image: AssetImage(Assets.test_image),
+                image: NetworkImage(imagePath),
                 fit: BoxFit.fill)),
       ),
     );

@@ -1,5 +1,5 @@
 import 'package:booklyapp/Features/home/presenation/widgets/BooksAction.dart';
-import 'package:booklyapp/Features/home/presenation/widgets/CustomListViewItem.dart';
+import 'package:booklyapp/Features/home/presenation/widgets/CustomBookImage.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/SimilarListView.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/bookRating.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/customAppBarBookDeatailsBook.dart';
@@ -30,7 +30,10 @@ class BookDeatilsViewBody extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: width * 0.2),
                     child: const Padding(
                         padding: EdgeInsets.only(left: 20),
-                        child: FeatureItemListView())),
+                        child: CustomBookImage(
+                          imagePath:
+                              'https://th.bing.com/th/id/OIP.tC5uItpH-BLvuKnHs5gC4AHaHa?w=161&h=180&c=7&r=0&o=5&dpr=1.1&pid=1.7',
+                        ))),
                 const Text('The Jungle Book', style: Styles.textStyle30),
                 Text('Rudyrad Kipling ',
                     style: Styles.textStyle18.copyWith(
