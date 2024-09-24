@@ -6,7 +6,7 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
 class HomeRepoImplementaion implements HomeRepo {
-  final DioService dioService;
+  final ApiService dioService;
   HomeRepoImplementaion(this.dioService);
   @override
   Future<Either<Failure, List<BookModel>>> fetchNewsetBooks() async {

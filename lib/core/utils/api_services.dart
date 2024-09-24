@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 
-class DioService {
+class ApiService {
   final baseUrl = 'https://www.googleapis.com/books/v1/';
   final Dio dio;
-  DioService(this.dio);
+  ApiService(this.dio);
   Future<Map<String, dynamic>> get({required String endPoint}) async {
     Response response = await Dio().get('$baseUrl$endPoint');
     return response.data;
