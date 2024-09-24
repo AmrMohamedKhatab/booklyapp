@@ -12,6 +12,7 @@ import 'Features/home/presenation/manager/feature_book_cubit/featured_books_cubi
 import 'core/utils/api_services.dart';
 
 void main() {
+  setupServicesLocator();
   runApp(const BlookyApp());
 }
 
