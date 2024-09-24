@@ -4,7 +4,6 @@ import 'package:booklyapp/Features/home/presenation/widgets/CustomBookImage.dart
 import 'package:booklyapp/Features/home/presenation/widgets/circleProgressIndactor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:redacted/redacted.dart';
 
 class FeaturedBooksListView extends StatelessWidget {
   const FeaturedBooksListView({super.key});
