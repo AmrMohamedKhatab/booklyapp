@@ -1,15 +1,11 @@
-import 'package:booklyapp/Features/home/data/repos/home_repo.dart';
 import 'package:booklyapp/Features/home/data/repos/home_repo_implementaion.dart';
 import 'package:booklyapp/Features/home/presenation/manager/feature_newset_book/featured_newset_cubit.dart';
 import 'package:booklyapp/core/utils/AppRoutes.dart';
 import 'package:booklyapp/core/utils/Constants.dart';
 import 'package:booklyapp/core/utils/service_locator.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'Features/home/presenation/manager/feature_book_cubit/featured_books_cubit.dart';
-import 'core/utils/api_services.dart';
 
 void main() {
   setupServicesLocator();
@@ -24,10 +20,14 @@ class BlookyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) {
-          return FeaturedBooksCubit(getIt.get<HomeRepoImplementaion>());
+          return FeaturedBooksCubit(
+            getIt.get<HomeRepoImplementaion>(),
+          )..fetchFeaturedBooks();
         }),
         BlocProvider(create: (context) {
-          return FeaturedNewsetCubit(getIt.get<HomeRepoImplementaion>());
+          return FeaturedNewsetCubit(
+            getIt.get<HomeRepoImplementaion>(),
+          );
         })
       ],
       child: MaterialApp.router(
