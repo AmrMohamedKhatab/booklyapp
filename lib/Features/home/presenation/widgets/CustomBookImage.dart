@@ -1,9 +1,6 @@
 import 'package:booklyapp/Features/home/presenation/widgets/circleProgressIndactor.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:redacted/redacted.dart';
-
-import '../../../../core/utils/Assets.dart';
 
 class CustomBookImage extends StatelessWidget {
   final String imagePath;
