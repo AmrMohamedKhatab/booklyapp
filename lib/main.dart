@@ -27,7 +27,7 @@ class BlookyApp extends StatelessWidget {
         BlocProvider(create: (context) {
           return FeaturedNewsetCubit(
             getIt.get<HomeRepoImplementaion>(),
-          );
+          )..fetchNewsetBooks();
         })
       ],
       child: MaterialApp.router(

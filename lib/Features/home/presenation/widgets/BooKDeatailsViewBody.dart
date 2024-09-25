@@ -31,6 +31,8 @@ class BookDeatilsViewBody extends StatelessWidget {
                     child: const Padding(
                         padding: EdgeInsets.only(left: 20),
                         child: CustomBookImage(
+                          width: 3,
+                          height: 4,
                           imagePath:
                               'https://th.bing.com/th/id/OIP.tC5uItpH-BLvuKnHs5gC4AHaHa?w=161&h=180&c=7&r=0&o=5&dpr=1.1&pid=1.7',
                         ))),
@@ -44,6 +46,7 @@ class BookDeatilsViewBody extends StatelessWidget {
                   height: 18,
                 ),
                 const BookRating(
+                
                   mainAxisAlignment: MainAxisAlignment.center,
                 ),
                 const SizedBox(

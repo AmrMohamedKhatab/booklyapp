@@ -2,7 +2,6 @@ part of 'featured_newset_cubit.dart';
 
 sealed class FeaturedNewsetState extends Equatable {
   const FeaturedNewsetState();
-
   @override
   List<Object> get props => [];
 }

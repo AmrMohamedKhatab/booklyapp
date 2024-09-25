@@ -14,7 +14,10 @@ class SimilarBooksListViewItem extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           itemCount: 10,
           itemBuilder: (context, index) {
-            return const CustomBookImage(imagePath: 'https://th.bing.com/th/id/OIP.tC5uItpH-BLvuKnHs5gC4AHaHa?w=161&h=180&c=7&r=0&o=5&dpr=1.1&pid=1.7',);
+            return const CustomBookImage(
+              width: 2,
+              height: 4,
+              imagePath: 'https://th.bing.com/th/id/OIP.tC5uItpH-BLvuKnHs5gC4AHaHa?w=161&h=180&c=7&r=0&o=5&dpr=1.1&pid=1.7',);
           }),
     );
   }

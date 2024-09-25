@@ -23,6 +23,8 @@ class FeaturedBooksListView extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.only(right: 15),
                   child: CustomBookImage(
+                    width: 2.6,
+                    height: 4.4,
                     imagePath:
                         state.books[index].volumeInfo.imageLinks.thumbnail,
                   ),
@@ -30,7 +32,8 @@ class FeaturedBooksListView extends StatelessWidget {
               }),
         );
       } else if (state is FeaturedBooksFailure) {
-        return CustomErrorWidget(error_message: state.errorMessage);
+        return Center(
+            child: CustomErrorWidget(error_message: state.errorMessage));
       } else {
         return const CircleProgress();
       }

@@ -4,26 +4,21 @@ import 'package:flutter/material.dart';
 
 class CustomBookImage extends StatelessWidget {
   final String imagePath;
-  const CustomBookImage({super.key, required this.imagePath});
+  final double width ;
+  final double height ;
+  const CustomBookImage({super.key, required this.imagePath, required this.width, required this.height});
 
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: AspectRatio(
-          aspectRatio: 2.4 / 4,
+        //2.6/4.4
+          aspectRatio: width/ height,
           child: CachedNetworkImage(
               fit: BoxFit.fill,
               imageUrl: imagePath,
               placeholder: (context, ____) => const CircleProgress(),
-              // AspectRatio(
-              //       aspectRatio: 2.4 / 4,
-              //       child: Container(
-              //         width: 200,
-              //       ).redacted(
-              //           context: context,
-              //           redact: true,
-              //       )),
               errorWidget: (context, _, __) => const Padding(
                   padding: EdgeInsets.all(8), child: Placeholder()))),
     );
