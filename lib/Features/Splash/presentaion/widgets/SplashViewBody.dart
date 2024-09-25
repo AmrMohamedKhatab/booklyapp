@@ -58,7 +58,7 @@ class _SplashviewbodyState extends State<Splashviewbody>
       // },
       //     transition: Transition.rightToLeft,
       //     duration: Constants.KTransitionDuration);
-      GoRouter.of(context).push(AppRoutes.kHomeView);
+      GoRouter.of(context).pushReplacement(AppRoutes.kHomeView);
     });
   }
 

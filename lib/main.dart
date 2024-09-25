@@ -1,5 +1,5 @@
 import 'package:booklyapp/Features/home/data/repos/home_repo_implementaion.dart';
-import 'package:booklyapp/Features/home/presenation/manager/feature_newset_book/featured_newset_cubit.dart';
+import 'package:booklyapp/Features/home/presenation/manager/feature_newset_book_cubit/featured_newset_cubit.dart';
 import 'package:booklyapp/core/utils/AppRoutes.dart';
 import 'package:booklyapp/core/utils/Constants.dart';
 import 'package:booklyapp/core/utils/service_locator.dart';
@@ -28,7 +28,8 @@ class BlookyApp extends StatelessWidget {
           return FeaturedNewsetCubit(
             getIt.get<HomeRepoImplementaion>(),
           )..fetchNewsetBooks();
-        })
+        }),
+        
       ],
       child: MaterialApp.router(
           routerConfig: AppRoutes.routes,

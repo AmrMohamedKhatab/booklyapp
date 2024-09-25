@@ -13,7 +13,7 @@ class HomeRepoImplementaion implements HomeRepo {
     try {
       var data = await dioService.get(
           endPoint:
-              'volumes?Filtering=free-ebooks&Sorting=newset&q=subject:programming');
+              'volumes?Filtering=free-ebooks&Sorting=newset&q=computer science');
       List<BookModel> books = [];
 
       for (var item in data['items']) {
@@ -36,6 +36,30 @@ class HomeRepoImplementaion implements HomeRepo {
       List<BookModel> books = [];
       for (int i = 0; i < data['items'].length; i++) {
         books.add(BookModel.fromJson(data['items'][i]));
+      }
+      return right(books);
+    } catch (e) {
+      if (e is DioException) {
+        return left(ServerFailure.formDioError(e));
+      }
+      return left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<BookModel>>> fetchSimilarBooks(
+      {required String catgory}) async {
+    try {
+      var data = await dioService.get(
+          endPoint:
+              'volumes?Filtering=free-ebooks&q=$catgory&Sorting=relevance');
+      List<BookModel> books = [];
+      for (int i = 0; i < data['items'].length; i++) {
+        try {
+          books.add(BookModel.fromJson(data['items'][i]));
+        } catch (e) {
+          books.add(BookModel.fromJson(data['items'][i]));
+        }
       }
       return right(books);
     } catch (e) {

@@ -1,12 +1,14 @@
+import 'package:booklyapp/Features/home/presenation/manager/feature_book_cubit/featured_books_cubit.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/BestSellerListView.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/CutomAppBarBookView.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/FeaturedListviewBook.dart';
-import 'package:booklyapp/Features/home/presenation/widgets/BestSellerListViewItem.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:liquid_pull_refresh/liquid_pull_refresh.dart';
 
+import '../../../../core/utils/Constants.dart';
 import '../../../../core/utils/styles.dart';
+import '../manager/feature_newset_book_cubit/featured_newset_cubit.dart';
 
 class BookViewBody extends StatefulWidget {
   const BookViewBody({super.key});
@@ -17,16 +19,19 @@ class BookViewBody extends StatefulWidget {
 
 class _BookViewBodyState extends State<BookViewBody> {
   Future onRefresh() async {
-    setState(() {});
-    return await Future.delayed(const Duration(seconds: 2));
+    BlocProvider.of<FeaturedNewsetCubit>(context).fetchNewsetBooks();
+    BlocProvider.of<FeaturedBooksCubit>(context).fetchFeaturedBooks();
+    Future.delayed(const Duration(milliseconds: 800));
   }
 
   @override
   Widget build(BuildContext context) {
     return LiquidPullRefresh(
+      showChildOpacityTransition: true,
+      color: const Color.fromARGB(255, 93, 75, 152),
       onRefresh: onRefresh,
       height: 300,
-      animSpeedFactor: 1.5,
+      borderWidth: 3,
       backgroundColor: Colors.blue,
       child: const Padding(
           padding: EdgeInsets.symmetric(horizontal: 30),
@@ -41,7 +46,7 @@ class _BookViewBodyState extends State<BookViewBody> {
                   height: 30,
                 ),
                 Text(
-                  'Best Seller',
+                  'Newset Books',
                   style: Styles.semiBold18,
                 ),
                 SizedBox(

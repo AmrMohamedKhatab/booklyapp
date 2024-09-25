@@ -21,7 +21,7 @@ class CustomAppBar extends StatelessWidget {
           InkWell(
             borderRadius: BorderRadius.circular(20),
             onTap: () {
-              GoRouter.of(context).push(AppRoutes.kSearchView);
+              GoRouter.of(context).pushReplacement(AppRoutes.kSearchView);
             },
             child: SvgPicture.asset(
               Assets.kSearch,

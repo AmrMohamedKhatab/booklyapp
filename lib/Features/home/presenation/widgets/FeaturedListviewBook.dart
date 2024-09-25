@@ -2,8 +2,10 @@ import 'package:booklyapp/Features/home/presenation/manager/feature_book_cubit/f
 import 'package:booklyapp/Features/home/presenation/widgets/CustomErrorWidget.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/CustomBookImage.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/circleProgressIndactor.dart';
+import 'package:booklyapp/core/utils/AppRoutes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class FeaturedBooksListView extends StatelessWidget {
   const FeaturedBooksListView({super.key});
@@ -22,11 +24,18 @@ class FeaturedBooksListView extends StatelessWidget {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: const EdgeInsets.only(right: 15),
-                  child: CustomBookImage(
-                    width: 2.6,
-                    height: 4.4,
-                    imagePath:
-                        state.books[index].volumeInfo.imageLinks.thumbnail,
+                  child: GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context)
+                          .push(AppRoutes.kBookView, extra: state.books[index]);
+                    },
+                    child: CustomBookImage(
+                      width: 2.6,
+                      height: 4.4,
+                      imagePath:
+                          state.books[index].volumeInfo.imageLinks?.thumbnail ??
+                              '',
+                    ),
                   ),
                 );
               }),

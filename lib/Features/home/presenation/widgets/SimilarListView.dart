@@ -1,5 +1,12 @@
+import 'package:booklyapp/Features/home/presenation/manager/similar_books_cubit/simalr_books_cubit.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/CustomBookImage.dart';
+import 'package:booklyapp/Features/home/presenation/widgets/CustomErrorWidget.dart';
+import 'package:booklyapp/Features/home/presenation/widgets/circleProgressIndactor.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/utils/AppRoutes.dart';
 
 class SimilarBooksListViewItem extends StatelessWidget {
   const SimilarBooksListViewItem({super.key});
@@ -7,18 +14,43 @@ class SimilarBooksListViewItem extends StatelessWidget {
   @override
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: MediaQuery.of(context).size.height * 0.18,
-      child: ListView.builder(
-          physics: const BouncingScrollPhysics(),
-          scrollDirection: Axis.horizontal,
-          itemCount: 10,
-          itemBuilder: (context, index) {
-            return const CustomBookImage(
-              width: 2,
-              height: 4,
-              imagePath: 'https://th.bing.com/th/id/OIP.tC5uItpH-BLvuKnHs5gC4AHaHa?w=161&h=180&c=7&r=0&o=5&dpr=1.1&pid=1.7',);
-          }),
+    return BlocBuilder<SimilrBooksCubit, SimalrBooksState>(
+      builder: (context, state) {
+        if (state is SimilrBooksSucess) {
+          return SizedBox(
+            height: MediaQuery.of(context).size.height * 0.18,
+            child: ListView.builder(
+                physics: const BouncingScrollPhysics(),
+                scrollDirection: Axis.horizontal,
+                itemCount: state.books.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 15),
+                    child: InkWell(
+                      onTap: () {
+                        GoRouter.of(context).push(AppRoutes.kBookView,
+                            extra: state.books[index]);
+                      },
+                      child: CustomBookImage(
+                        width: 2,
+                        height: 4,
+                        imagePath: state.books[index].volumeInfo.imageLinks
+                                ?.thumbnail ??
+                            '',
+                      ),
+                    ),
+                  );
+                }),
+          );
+        } else if (state is SimilrBooksFaiulre) {
+          return CustomErrorWidget(error_message: state.errorMessage);
+        } else {
+          return Padding(
+              padding: EdgeInsets.only(
+                  top: MediaQuery.of(context).size.height * .07),
+              child: const CircleProgress());
+        }
+      },
     );
   }
 }

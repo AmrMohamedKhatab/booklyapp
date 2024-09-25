@@ -1,4 +1,4 @@
-import 'package:booklyapp/Features/home/presenation/manager/feature_newset_book/featured_newset_cubit.dart';
+import 'package:booklyapp/Features/home/presenation/manager/feature_newset_book_cubit/featured_newset_cubit.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/BestSellerListViewItem.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/CustomErrorWidget.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/circleProgressIndactor.dart';

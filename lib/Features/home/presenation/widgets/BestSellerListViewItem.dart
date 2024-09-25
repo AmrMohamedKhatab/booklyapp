@@ -1,13 +1,10 @@
 import 'package:booklyapp/Features/home/data/models/book_model/book_model.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/CustomBookImage.dart';
 import 'package:booklyapp/Features/home/presenation/widgets/bookRating.dart';
-import 'package:booklyapp/Features/home/presenation/widgets/circleProgressIndactor.dart';
 import 'package:booklyapp/core/utils/AppRoutes.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/utils/Assets.dart';
 import '../../../../core/utils/styles.dart';
 
 class BookListViewItem extends StatelessWidget {
@@ -18,7 +15,7 @@ class BookListViewItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        GoRouter.of(context).push(AppRoutes.kBookView);
+        GoRouter.of(context).push(AppRoutes.kBookView, extra:bookModel,);
       },
       borderRadius: BorderRadius.circular(16),
       child: SizedBox(
@@ -27,7 +24,7 @@ class BookListViewItem extends StatelessWidget {
           CustomBookImage(
               width: 2.1,
               height: 3.1,
-              imagePath: bookModel.volumeInfo.imageLinks.thumbnail),
+              imagePath: bookModel.volumeInfo.imageLinks?.thumbnail ?? ''),
           const SizedBox(
             width: 10,
           ),
