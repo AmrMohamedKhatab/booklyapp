@@ -17,7 +17,7 @@ class SearchCubit extends Cubit<SearchBooksState> {
     try {
       Either<Failure, List<BookModel>> result = await searchRepo.searchBooks(
           catgory:
-              savedValue == null || savedValue.isEmpty ? catogry : savedValue);
+              savedValue == null || savedValue.isEmpty ? catogry : saveValue);
       result.fold((failure) {
         emit(SearchBooksFailure(failure.errorMessage));
       }, (success) => emit(SearchBooksSucess(success)));

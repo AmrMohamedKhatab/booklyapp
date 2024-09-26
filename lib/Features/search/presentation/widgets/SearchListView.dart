@@ -19,7 +19,7 @@ class SearchResultListView extends StatelessWidget {
             itemCount: state.books.length,
             itemBuilder: (context, index) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.only(bottom: 14),
                 child: BookListViewItem(
                   bookModel: state.books[index],
                 ),
