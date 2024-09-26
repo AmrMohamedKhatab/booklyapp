@@ -1,4 +1,6 @@
 import 'package:booklyapp/Features/home/data/models/book_model/book_model.dart';
+import 'package:booklyapp/Features/search/data/repos/search_repo_implementaion.dart';
+import 'package:booklyapp/Features/search/presentation/manager/search_cubit/search_cubit.dart';
 import 'package:booklyapp/Features/home/presenation/manager/similar_books_cubit/simalr_books_cubit.dart';
 import 'package:booklyapp/Features/home/presenation/views/BookViewDeatails.dart';
 import 'package:booklyapp/Features/search/presentation/views/search.dart';
@@ -35,7 +37,11 @@ abstract class AppRoutes {
     ),
     GoRoute(
       path: kSearchView,
-      builder: (context, state) => const SearchView(),
+      builder: (context, state) => BlocProvider(
+        create: (context) => SearchCubit(getIt.get<SearchRepoImplementaion>())
+          ..fetchSearchedBooks(catogry: 'computer science'),
+        child: const SearchView(),
+      ),
     ),
   ]);
 }

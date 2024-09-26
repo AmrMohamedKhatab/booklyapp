@@ -15,7 +15,10 @@ class BookListViewItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        GoRouter.of(context).push(AppRoutes.kBookView, extra:bookModel,);
+        GoRouter.of(context).push(
+          AppRoutes.kBookView,
+          extra: bookModel,
+        );
       },
       borderRadius: BorderRadius.circular(16),
       child: SizedBox(
@@ -47,7 +50,12 @@ class BookListViewItem extends StatelessWidget {
                 const SizedBox(
                   height: 3,
                 ),
-                Text(bookModel.volumeInfo.authors![0],
+                Text(
+                    bookModel.volumeInfo.authors?[0] ??
+                        bookModel.volumeInfo.authors?[1] ??
+                        bookModel.volumeInfo.authors?[2] ??
+                        bookModel.volumeInfo.authors?[3] ??
+                        '',
                     style: Styles.textStyle14),
                 const SizedBox(
                   height: 3,
