@@ -27,12 +27,12 @@ class _BookViewBodyState extends State<BookViewBody> {
   @override
   Widget build(BuildContext context) {
     return LiquidPullRefresh(
-      showChildOpacityTransition: true,
+      height: 100,
+      borderWidth: 5,
       color: const Color.fromARGB(255, 93, 75, 152),
-      onRefresh: onRefresh,
-      height: 300,
-      borderWidth: 3,
       backgroundColor: Colors.blue,
+      showChildOpacityTransition: false,
+      onRefresh: onRefresh,
       child: const Padding(
           padding: EdgeInsets.symmetric(horizontal: 30),
           child: CustomScrollView(slivers: [

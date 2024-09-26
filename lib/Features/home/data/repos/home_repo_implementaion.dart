@@ -32,7 +32,7 @@ class HomeRepoImplementaion implements HomeRepo {
   Future<Either<Failure, List<BookModel>>> fetchFeaturedBooks() async {
     try {
       var data = await dioService.get(
-          endPoint: 'volumes?Filtering=free-ebooks&q=subject:programming');
+          endPoint: 'volumes?Filtering=free-ebooks&q=programming');
       List<BookModel> books = [];
       for (int i = 0; i < data['items'].length; i++) {
         books.add(BookModel.fromJson(data['items'][i]));

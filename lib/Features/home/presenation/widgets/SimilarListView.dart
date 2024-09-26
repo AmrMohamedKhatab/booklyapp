@@ -28,7 +28,8 @@ class SimilarBooksListViewItem extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 15),
                     child: InkWell(
                       onTap: () {
-                        GoRouter.of(context).push(AppRoutes.kBookView,
+                        GoRouter.of(context).pushReplacement(
+                            AppRoutes.kBookView,
                             extra: state.books[index]);
                       },
                       child: CustomBookImage(
