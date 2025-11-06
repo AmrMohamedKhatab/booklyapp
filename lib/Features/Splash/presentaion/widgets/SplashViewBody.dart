@@ -1,5 +1,6 @@
 import 'package:booklyapp/Features/Splash/presentaion/widgets/CustomSlidigingAnimation..dart';
 import 'package:booklyapp/Features/home/presenation/views/HomeView.dart';
+import 'package:booklyapp/Features/page_view/page_view.dart' show BooksPageView;
 import 'package:booklyapp/core/utils/AppRoutes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -24,7 +25,7 @@ class _SplashviewbodyState extends State<Splashviewbody>
   void initState() {
     super.initState();
     InitSlidingAnimation();
-    NavigateToHome();
+    // NavigateToHome();
   }
 
   @override
@@ -53,12 +54,7 @@ class _SplashviewbodyState extends State<Splashviewbody>
 
   void NavigateToHome() {
     Future.delayed(const Duration(seconds: 3), () {
-      // Get.to(() {
-      //   return const Homeview();
-      // },
-      //     transition: Transition.rightToLeft,
-      //     duration: Constants.KTransitionDuration);
-      GoRouter.of(context).pushReplacement(AppRoutes.kHomeView);
+      GoRouter.of(context).pushReplacement(BooksPageView.id);
     });
   }
 

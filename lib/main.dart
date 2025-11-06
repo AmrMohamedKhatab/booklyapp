@@ -29,17 +29,38 @@ class BlookyApp extends StatelessWidget {
             getIt.get<HomeRepoImplementaion>(),
           )..fetchNewsetBooks();
         }),
-        
       ],
       child: MaterialApp.router(
           routerConfig: AppRoutes.routes,
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
-                  brightness: Brightness.dark,
+                  scaffoldBackgroundColor: Colors.black,
+                  textTheme: textTheme(),
+                  iconButtonTheme: IconButtonThemeData(
+                      style: ButtonStyle(
+                          iconColor: WidgetStateProperty.all(Colors.white))),
                   fontFamily: 'GTSectraFineRegular')
               .copyWith(
-            scaffoldBackgroundColor: Constants.kPrimaryColor,
+            scaffoldBackgroundColor: Colors.black,
           )),
     );
   }
+
+  TextTheme textTheme() => const TextTheme(
+        bodyLarge: TextStyle(color: Colors.white),
+        bodyMedium: TextStyle(color: Colors.white),
+        bodySmall: TextStyle(color: Colors.white),
+        displayLarge: TextStyle(color: Colors.white),
+        displayMedium: TextStyle(color: Colors.white),
+        displaySmall: TextStyle(color: Colors.white),
+        headlineLarge: TextStyle(color: Colors.white),
+        headlineMedium: TextStyle(color: Colors.white),
+        headlineSmall: TextStyle(color: Colors.white),
+        labelLarge: TextStyle(color: Colors.white),
+        labelMedium: TextStyle(color: Colors.white),
+        labelSmall: TextStyle(color: Colors.white),
+        titleLarge: TextStyle(color: Colors.white),
+        titleMedium: TextStyle(color: Colors.white),
+        titleSmall: TextStyle(color: Colors.white),
+      );
 }

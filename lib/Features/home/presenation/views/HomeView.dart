@@ -13,7 +13,8 @@ class _BookviewState extends State<Bookview> {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: BookViewBody(),
+      backgroundColor: Colors.black,
+      body: SafeArea(child: BookViewBody()),
     );
   }
 }
